@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Siktekompass</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Hold telefonen vannrett</string>
+    <string name="remove_arrow">Fjern pilen</string>
     <string name="cardinal_direction_north">Nord</string>
     <string name="cardinal_direction_north_northeast">Nordnordøst</string>
     <string name="cardinal_direction_northeast">Nordøst</string>

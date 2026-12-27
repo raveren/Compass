@@ -70,6 +70,7 @@ fun CompassDisplay(
 ) {
     val reading by viewModel.getCompassReadingFlow().collectAsState()
     val hapticFeedbackEnabled by viewModel.getHapticFeedbackFlow().collectAsState()
+    val targetAzimuth by viewModel.getTargetAzimuthFlow().collectAsState()
 
     // Keep the last rose heading so the hint can freeze it instead of showing the meaningless spin.
     var frozenRoseAzimuth by remember { mutableStateOf(reading.azimuth) }
@@ -109,18 +110,21 @@ fun CompassDisplay(
                 CompassRose(
                     azimuth = reading.azimuth,
                     modifier = Modifier.fillMaxSize(),
+                    target = targetAzimuth,
                 )
 
             CompassRegime.SIGHTING ->
                 CompassStrip(
                     bearing = reading.sightingBearing,
                     modifier = Modifier.fillMaxSize(),
+                    target = targetAzimuth,
                 )
 
             CompassRegime.HINT ->
                 HoldLevelHint(
                     frozenAzimuth = frozenRoseAzimuth,
                     modifier = Modifier.fillMaxSize(),
+                    target = targetAzimuth,
                 )
         }
     }
@@ -130,11 +134,13 @@ fun CompassDisplay(
 private fun HoldLevelHint(
     frozenAzimuth: Azimuth,
     modifier: Modifier = Modifier,
+    target: Azimuth? = null,
 ) {
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         CompassRose(
             azimuth = frozenAzimuth,
             modifier = Modifier.fillMaxSize().alpha(HINT_ROSE_ALPHA),
+            target = target,
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(

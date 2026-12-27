@@ -136,8 +136,9 @@ fun CompassScreen(
 /**
  * One layout for every orientation and regime: [CompassDisplay] fills the area and stays centered, so it never resizes
  * or shifts as the phone tilts, while the info texts float over its corners where the round rose and the short strip
- * leave space: true north and location along the bottom, the optional magnetic field strength top-end. Nothing branches
- * on the regime, so the texts stay put while the display crossfades.
+ * leave space: true north and location along the bottom, the optional magnetic field strength top-end, and top-start
+ * what the red arrow points at, while another app asked for one. Nothing branches on the regime, so the texts stay put
+ * while the display crossfades.
  */
 @Composable
 private fun CompassContent(
@@ -148,6 +149,8 @@ private fun CompassContent(
     onLocationReload: () -> Unit,
 ) {
     val showMagneticFieldStrength by viewModel.getShowMagneticFieldStrengthFlow().collectAsState()
+    val target by viewModel.getTargetFlow().collectAsState()
+    val targetAzimuth by viewModel.getTargetAzimuthFlow().collectAsState()
 
     Box(
         modifier =
@@ -174,6 +177,12 @@ private fun CompassContent(
         if (showMagneticFieldStrength) {
             CornerInfo(corner = Alignment.TopEnd, horizontalAlignment = Alignment.End) {
                 MagneticFieldStrengthReadout(viewModel = viewModel)
+            }
+        }
+
+        targetAzimuth?.let { azimuth ->
+            CornerInfo(corner = Alignment.TopStart, horizontalAlignment = Alignment.Start) {
+                TargetReadout(azimuth = azimuth, label = target?.label, onRemove = { viewModel.setTarget(null) })
             }
         }
     }

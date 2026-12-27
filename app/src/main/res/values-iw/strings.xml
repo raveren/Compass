@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">מצפן כיוון</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">החזיקו את הטלפון במצב אופקי</string>
+    <string name="remove_arrow">הסרת החץ</string>
     <string name="cardinal_direction_north">צפון</string>
     <string name="cardinal_direction_north_northeast">צפון צפון מזרח</string>
     <string name="cardinal_direction_northeast">צפון מזרח</string>

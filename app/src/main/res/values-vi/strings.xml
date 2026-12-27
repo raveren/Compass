@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">La bàn ngắm</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Giữ điện thoại nằm ngang</string>
+    <string name="remove_arrow">Xóa mũi tên</string>
     <string name="cardinal_direction_north">Bắc</string>
     <string name="cardinal_direction_north_northeast">Bắc Đông Bắc</string>
     <string name="cardinal_direction_northeast">Đông Bắc</string>

@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Kompas bidik</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Pegang ponsel secara datar</string>
+    <string name="remove_arrow">Hapus panah</string>
     <string name="cardinal_direction_north">Utara</string>
     <string name="cardinal_direction_north_northeast">Utara-Timur Laut</string>
     <string name="cardinal_direction_northeast">Timur laut</string>

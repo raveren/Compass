@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">குறிபார்க்கும் திசைகாட்டி</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">தொலைபேசியை நேராகப் பிடிக்கவும்</string>
+    <string name="remove_arrow">அம்புக்குறியை அகற்று</string>
     <string name="cardinal_direction_north">வடக்கு</string>
     <string name="cardinal_direction_north_northeast">வடகிழக்கு</string>
     <string name="cardinal_direction_northeast">வடகிழக்கு</string>

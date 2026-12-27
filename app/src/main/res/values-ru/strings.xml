@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Визирный компас</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Держите телефон горизонтально</string>
+    <string name="remove_arrow">Убрать стрелку</string>
     <string name="cardinal_direction_north">Север</string>
     <string name="cardinal_direction_north_northeast">Северо-северо-восток</string>
     <string name="cardinal_direction_northeast">Северо-восток</string>

@@ -20,8 +20,10 @@ package com.bobek.compass.ui.compass
 
 import android.location.Location
 import com.bobek.compass.data.AppNightMode
+import com.bobek.compass.data.Azimuth
 import com.bobek.compass.data.CompassReading
 import com.bobek.compass.data.CompassRegime
+import com.bobek.compass.data.CompassTarget
 import com.bobek.compass.data.LocationStatus
 import com.bobek.compass.data.SensorAccuracy
 import com.bobek.compass.settings.SettingsRepository
@@ -386,6 +388,36 @@ class CompassViewModelTest {
             viewModel.setTrueNorth(false)
             advanceUntilIdle()
             assertNotNull(viewModel.getExpectedMagneticFieldStrengthFlow().value)
+        }
+
+    @Test
+    fun targetAzimuthFollowsTheShownScale() =
+        runTest(testDispatcher) {
+            viewModel.setTrueNorth(true)
+            viewModel.setTarget(CompassTarget(trueBearing = 228f, declination = 8.5f, label = "Sunset"))
+            advanceUntilIdle()
+            // Without a location the compass still shows magnetic north
+            assertEquals(Azimuth(219.5f), viewModel.getTargetAzimuthFlow().value)
+
+            viewModel.setLocation(Location("test"))
+            advanceUntilIdle()
+            assertEquals(Azimuth(228f), viewModel.getTargetAzimuthFlow().value)
+
+            viewModel.setTrueNorth(false)
+            advanceUntilIdle()
+            assertEquals(Azimuth(219.5f), viewModel.getTargetAzimuthFlow().value)
+        }
+
+    @Test
+    fun removingTheTargetRemovesItsAzimuth() =
+        runTest(testDispatcher) {
+            viewModel.setTarget(CompassTarget(trueBearing = 228f))
+            advanceUntilIdle()
+            assertNotNull(viewModel.getTargetAzimuthFlow().value)
+
+            viewModel.setTarget(null)
+            advanceUntilIdle()
+            assertNull(viewModel.getTargetAzimuthFlow().value)
         }
 
     @Test

@@ -25,12 +25,33 @@ height="80">](https://github.com/Kr0oked/Compass/releases/latest)
 * Can point to magnetic north as well as true north
 * Switches to a sighting compass when held upright, for aiming at distant landmarks
 * Shows exact degrees and cardinal direction
+* Can be opened by other apps with an arrow towards a given bearing
 * Displays sensor status
 * Haptic feedback
 * Light and dark theme
 * No advertisements
 * No trackers
 * No unnecessary permissions
+
+## Opening from Other Apps
+
+Other apps can open Compass with a red arrow towards a bearing:
+
+```kotlin
+val intent =
+    Intent("com.bobek.compass.action.SHOW_BEARING")
+        .setPackage("com.bobek.compass")
+        .putExtra("com.bobek.compass.extra.BEARING", 228f)
+        .putExtra("com.bobek.compass.extra.DECLINATION", 8.5f)
+        .putExtra("com.bobek.compass.extra.LABEL", "Sunset")
+startActivity(intent)
+```
+
+|                 Extra                 |  Type  |                                                    Meaning                                                     |
+|---------------------------------------|--------|----------------------------------------------------------------------------------------------------------------|
+| `com.bobek.compass.extra.BEARING`     | Float  | Required. Degrees clockwise from true north                                                                    |
+| `com.bobek.compass.extra.DECLINATION` | Float  | Optional. Magnetic declination in degrees, east positive, used to place the arrow while showing magnetic north |
+| `com.bobek.compass.extra.LABEL`       | String | Optional. Short name of what lies in that direction                                                            |
 
 ## Screenshots
 

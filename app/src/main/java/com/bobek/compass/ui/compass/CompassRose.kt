@@ -57,6 +57,7 @@ import kotlin.math.sqrt
 fun CompassRose(
     @PreviewParameter(CompassRoseAzimuthProvider::class) azimuth: Azimuth,
     modifier: Modifier = Modifier,
+    target: Azimuth? = null,
 ) {
     val drawData = rememberCompassDrawData(azimuth)
 
@@ -93,6 +94,8 @@ fun CompassRose(
                         ),
                 )
 
+            // Under everything else, so the readout in the middle and the letters stay readable on top of it.
+            target?.let { drawTargetArrow(metrics, drawData, it.degrees) }
             drawFixedOverlay(metrics, styles, drawData)
             drawRotatingRose(metrics, styles, drawData)
         }
@@ -133,6 +136,35 @@ private fun rememberCompassDrawData(azimuth: Azimuth): CompassDrawData {
         description = description,
         stateDescription = stateDescription,
     )
+}
+
+/**
+ * A red arrow from near the middle out to the scale, at [targetDegrees] on the rose. It turns with the rose, so it
+ * keeps pointing at the same place in the world.
+ */
+private fun DrawScope.drawTargetArrow(metrics: CompassMetrics, drawData: CompassDrawData, targetDegrees: Float) {
+    val tipY = metrics.center.y - metrics.outerRadius * 0.98f
+    val headBaseY = metrics.center.y - metrics.outerRadius * 0.78f
+    val tailY = metrics.center.y - metrics.outerRadius * 0.46f
+    val headHalfWidth = metrics.outerRadius * 0.09f
+
+    withTransform({ rotate(targetDegrees - drawData.azimuthDegrees, pivot = metrics.center) }) {
+        drawLine(
+            color = TargetArrowColor,
+            start = Offset(metrics.center.x, tailY),
+            end = Offset(metrics.center.x, headBaseY),
+            strokeWidth = metrics.canvasSize * 0.02f,
+            cap = StrokeCap.Round,
+        )
+        val headPath =
+            Path().apply {
+                moveTo(metrics.center.x, tipY)
+                lineTo(metrics.center.x - headHalfWidth, headBaseY)
+                lineTo(metrics.center.x + headHalfWidth, headBaseY)
+                close()
+            }
+        drawPath(path = headPath, color = TargetArrowColor)
+    }
 }
 
 private fun DrawScope.drawFixedOverlay(

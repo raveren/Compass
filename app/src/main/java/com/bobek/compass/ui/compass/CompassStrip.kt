@@ -68,6 +68,7 @@ private const val VISIBLE_SPAN_DEGREES = 90f
 fun CompassStrip(
     @PreviewParameter(CompassStripBearingProvider::class) bearing: Azimuth,
     modifier: Modifier = Modifier,
+    target: Azimuth? = null,
 ) {
     val textMeasurer = rememberTextMeasurer()
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
@@ -111,6 +112,7 @@ fun CompassStrip(
                     CompassStripDrawData(
                         textMeasurer = textMeasurer,
                         bearingDegrees = bearing.degrees,
+                        targetDegrees = target?.degrees,
                         onSurfaceColor = onSurfaceColor,
                         primaryColor = primaryColor,
                         errorColor = errorColor,
@@ -119,6 +121,7 @@ fun CompassStrip(
                         cardinalLabels = cardinalLabels,
                     )
                 drawRuler(data)
+                drawTargetMark(data)
                 drawReticle(data)
             }
 
@@ -189,6 +192,52 @@ private fun DrawScope.drawRuler(data: CompassStripDrawData) {
     )
 }
 
+/**
+ * The requested direction on the ruler: a red arrow down onto the scale where it lies, or, while it is out of view, a
+ * red arrow at the ruler's edge that shows which way to turn.
+ */
+private fun DrawScope.drawTargetMark(data: CompassStripDrawData) {
+    val targetDegrees = data.targetDegrees ?: return
+    val centerX = size.width / 2f
+    val baselineY = size.height * 0.72f
+    val pixelsPerDegree = size.width / VISIBLE_SPAN_DEGREES
+    val delta = signedDelta(targetDegrees - data.bearingDegrees)
+    val head = size.height * 0.12f
+    val halfWidth = size.height * 0.07f
+    val stroke = size.height * 0.03f
+
+    val path = Path()
+    if (abs(delta) <= VISIBLE_SPAN_DEGREES / 2f) {
+        val x = centerX + delta * pixelsPerDegree
+        drawLine(
+            color = TargetArrowColor,
+            start = Offset(x, size.height * 0.06f),
+            end = Offset(x, baselineY - head),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        path.moveTo(x, baselineY)
+        path.lineTo(x - halfWidth, baselineY - head)
+        path.lineTo(x + halfWidth, baselineY - head)
+    } else {
+        val direction = if (delta < 0f) -1f else 1f
+        val tipX = if (delta < 0f) stroke else size.width - stroke
+        val y = size.height * 0.12f
+        drawLine(
+            color = TargetArrowColor,
+            start = Offset(tipX - direction * head * 2.4f, y),
+            end = Offset(tipX - direction * head, y),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        path.moveTo(tipX, y)
+        path.lineTo(tipX - direction * head, y - halfWidth)
+        path.lineTo(tipX - direction * head, y + halfWidth)
+    }
+    path.close()
+    drawPath(path, color = TargetArrowColor)
+}
+
 private fun DrawScope.drawReticle(data: CompassStripDrawData) {
     val centerX = size.width / 2f
     val baselineY = size.height * 0.72f
@@ -225,6 +274,8 @@ private fun signedDelta(rawDegrees: Float): Float {
 private class CompassStripDrawData(
     val textMeasurer: TextMeasurer,
     val bearingDegrees: Float,
+    /** Where the requested direction lies on this scale, or null when no direction was asked for. */
+    val targetDegrees: Float?,
     val onSurfaceColor: Color,
     val primaryColor: Color,
     val errorColor: Color,

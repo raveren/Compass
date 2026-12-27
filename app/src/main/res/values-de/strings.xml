@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Peilkompass</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Halten Sie Ihr Telefon waagerecht</string>
+    <string name="remove_arrow">Pfeil entfernen</string>
     <string name="cardinal_direction_north">Norden</string>
     <string name="cardinal_direction_north_northeast">Nordnordost</string>
     <string name="cardinal_direction_northeast">Nordost</string>

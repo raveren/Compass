@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Sihtimiskompass</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Hoia telefoni horisontaalselt</string>
+    <string name="remove_arrow">Eemalda nool</string>
     <string name="cardinal_direction_north">Põhi</string>
     <string name="cardinal_direction_north_northeast">Põhjakirre</string>
     <string name="cardinal_direction_northeast">Kirre</string>

@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Nishon kompasi</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Telefonni gorizontal ushlab turing</string>
+    <string name="remove_arrow">Strelkani olib tashlash</string>
     <string name="cardinal_direction_north">Shimol</string>
     <string name="cardinal_direction_north_northeast">Shimoli-sharq</string>
     <string name="cardinal_direction_northeast">Shimoli-sharq</string>

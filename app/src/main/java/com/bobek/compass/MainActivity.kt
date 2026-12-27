@@ -20,6 +20,7 @@ package com.bobek.compass
 
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -47,6 +48,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bobek.compass.data.AppError
+import com.bobek.compass.data.CompassTarget
 import com.bobek.compass.data.DisplayRotation
 import com.bobek.compass.data.LocationStatus
 import com.bobek.compass.data.RotationVector
@@ -93,12 +95,44 @@ class MainActivity : ComponentActivity() {
         sensorManager = getSystemService(SensorManager::class.java)
         locationManager = getSystemService(LocationManager::class.java)
 
+        // Only on a fresh start: after a rotation the view model still knows whether the arrow is shown or was removed.
+        if (savedInstanceState == null) showTargetFrom(intent)
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 compassViewModel.getTrueNorthFlow().collect { trueNorth ->
                     if (trueNorth) handleLocationPermission()
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        showTargetFrom(intent)
+    }
+
+    /**
+     * Another app can ask for a red arrow towards a bearing, see [CompassTarget.ACTION_SHOW_BEARING]. Opening the
+     * compass from its own icon afterwards removes the arrow again.
+     */
+    private fun showTargetFrom(intent: Intent?) {
+        when (intent?.action) {
+            CompassTarget.ACTION_SHOW_BEARING ->
+                try {
+                    compassViewModel.setTarget(
+                        CompassTarget.fromExternal(
+                            bearing = intent.getFloatExtra(CompassTarget.EXTRA_BEARING, Float.NaN),
+                            declination = intent.getFloatExtra(CompassTarget.EXTRA_DECLINATION, Float.NaN),
+                            label = intent.getStringExtra(CompassTarget.EXTRA_LABEL),
+                        ),
+                    )
+                } catch (e: RuntimeException) {
+                    // Extras from another app that cannot be read
+                    Log.w(TAG, "Could not read the requested bearing", e)
+                }
+            Intent.ACTION_MAIN -> compassViewModel.setTarget(null)
         }
     }
 

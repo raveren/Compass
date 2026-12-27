@@ -21,7 +21,9 @@ package com.bobek.compass.ui.compass
 import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bobek.compass.data.Azimuth
 import com.bobek.compass.data.CompassReading
+import com.bobek.compass.data.CompassTarget
 import com.bobek.compass.data.LocationStatus
 import com.bobek.compass.data.SensorAccuracy
 import com.bobek.compass.settings.SettingsRepository
@@ -98,6 +100,13 @@ interface ICompassViewModel {
     fun getLocationStatusFlow(): StateFlow<LocationStatus>
 
     fun setLocationStatus(locationStatus: LocationStatus)
+
+    fun getTargetFlow(): StateFlow<CompassTarget?>
+
+    /** Where the target lies on the scale the compass currently shows, magnetic or true north. */
+    fun getTargetAzimuthFlow(): StateFlow<Azimuth?>
+
+    fun setTarget(target: CompassTarget?)
 }
 
 @HiltViewModel
@@ -140,6 +149,19 @@ constructor(
     private val locationFlow = MutableStateFlow<Location?>(null)
 
     private val locationStatusFlow = MutableStateFlow(LocationStatus.NOT_PRESENT)
+
+    // The direction another app asked for; not saved, it lasts as long as this screen does.
+    private val targetFlow = MutableStateFlow<CompassTarget?>(null)
+
+    // Mirrors compassReadingFlow: the scale only counts from true north once a location is known.
+    private val targetAzimuthFlow: StateFlow<Azimuth?> =
+        combine(targetFlow, trueNorthFlow, locationFlow) { target, trueNorth, location ->
+                target?.azimuthOnScale(
+                    scaleIsTrueNorth = trueNorth && location != null,
+                    localDeclination = location?.let(MathUtils::getMagneticDeclination),
+                )
+            }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     private val compassReadingFlow: StateFlow<CompassReading> =
         combine(deviceRotationFlow, trueNorthFlow, locationFlow, sightingModeFlow, ::RotationInput)
@@ -321,6 +343,14 @@ constructor(
     override fun setLocationStatus(locationStatus: LocationStatus) {
         locationStatusFlow.value = locationStatus
     }
+
+    override fun getTargetFlow() = targetFlow
+
+    override fun getTargetAzimuthFlow() = targetAzimuthFlow
+
+    override fun setTarget(target: CompassTarget?) {
+        targetFlow.value = target
+    }
 }
 
 private class RotationInput(
@@ -343,6 +373,7 @@ class ComposeCompassViewModel(
     val expectedMagneticFieldStrength: Float? = null,
     val location: Location? = Location(""),
     val locationStatus: LocationStatus = LocationStatus.NOT_PRESENT,
+    val target: CompassTarget? = null,
 ) : ICompassViewModel {
     override fun getCompassReadingFlow() = MutableStateFlow(compassReading)
 
@@ -393,4 +424,11 @@ class ComposeCompassViewModel(
     override fun getLocationStatusFlow() = MutableStateFlow(locationStatus)
 
     override fun setLocationStatus(locationStatus: LocationStatus) = Unit
+
+    override fun getTargetFlow() = MutableStateFlow(target)
+
+    override fun getTargetAzimuthFlow() =
+        MutableStateFlow(target?.azimuthOnScale(scaleIsTrueNorth = trueNorth && location != null))
+
+    override fun setTarget(target: CompassTarget?) = Unit
 }

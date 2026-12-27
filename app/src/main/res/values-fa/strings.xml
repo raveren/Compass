@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">قطب‌نمای نشانه‌روی</string>
     <string name="compass_strip_state_description">%1$s، %2$s</string>
     <string name="compass_hold_level">گوشی را به‌صورت افقی نگه دارید</string>
+    <string name="remove_arrow">حذف پیکان</string>
     <string name="cardinal_direction_north">شمال</string>
     <string name="cardinal_direction_north_northeast">شمال شمال شرقی</string>
     <string name="cardinal_direction_northeast">شمال شرقی</string>

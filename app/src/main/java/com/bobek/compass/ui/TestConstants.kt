@@ -25,4 +25,5 @@ object TestConstants {
     const val SENSOR_ACCURACY_TEXT = "sensor_accuracy_text"
     const val TRUE_NORTH_TOGGLE_BUTTON = "true_north_toggle_button"
     const val MAGNETIC_FIELD_STRENGTH = "magnetic_field_strength"
+    const val TARGET = "target"
 }

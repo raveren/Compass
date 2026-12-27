@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Boussole de visée</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Tenez le téléphone à plat</string>
+    <string name="remove_arrow">Supprimer la flèche</string>
     <string name="cardinal_direction_north">Nord</string>
     <string name="cardinal_direction_north_northeast">Nord-nord-est</string>
     <string name="cardinal_direction_northeast">Nord-Est</string>

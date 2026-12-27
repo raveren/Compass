@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Apuntatzeko iparrorratza</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Eutsi telefonoari horizontal</string>
+    <string name="remove_arrow">Kendu gezia</string>
     <string name="cardinal_direction_north">Iparra</string>
     <string name="cardinal_direction_north_northeast">Ipar-ipar-ekialdea</string>
     <string name="cardinal_direction_northeast">Ipar-ekialdea</string>

@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Brújula de mira</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Mantén el teléfono nivelado</string>
+    <string name="remove_arrow">Quitar flecha</string>
     <string name="cardinal_direction_north">Norte</string>
     <string name="cardinal_direction_north_northeast">Nornoreste</string>
     <string name="cardinal_direction_northeast">Noreste</string>

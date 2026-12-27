@@ -66,6 +66,11 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Another app asks for an arrow towards a bearing; the extras are documented in CompassTarget.kt -->
+            <intent-filter>
+                <action android:name="com.bobek.compass.action.SHOW_BEARING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
     </application>

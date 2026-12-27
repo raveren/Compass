@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">瞄準羅盤</string>
     <string name="compass_strip_state_description">%1$s，%2$s</string>
     <string name="compass_hold_level">請將手機保持水平</string>
+    <string name="remove_arrow">移除箭頭</string>
     <string name="cardinal_direction_north">北</string>
     <string name="cardinal_direction_north_northeast">北北東</string>
     <string name="cardinal_direction_northeast">東北</string>

@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Πυξίδα σκόπευσης</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Κρατήστε το τηλέφωνο οριζόντια</string>
+    <string name="remove_arrow">Κατάργηση βέλους</string>
     <string name="cardinal_direction_north">Βορράς</string>
     <string name="cardinal_direction_north_northeast">Βορειοβορειοανατολικά</string>
     <string name="cardinal_direction_northeast">Βορειοανατολικά</string>

@@ -170,6 +170,19 @@ hard-iron offset would make the number device-specific and meaningless.
 - `GeomagneticField` is stubbed in local unit tests (`isReturnDefaultValues`), so the expected value is verified in
   the instrumented `MathUtilsInstrumentedTest` instead.
 
+## Bearing Requested by Another App
+
+`MainActivity` accepts the exported intent action `com.bobek.compass.action.SHOW_BEARING` (extras in `CompassTarget`)
+and shows a red arrow towards that bearing. The extras come from outside, so `CompassTarget.fromExternal` validates them.
+
+- **Bearings are always relative to true north**, since a sender can't know which north the app currently shows.
+  `CompassViewModel.targetAzimuthFlow` converts to the shown scale: on magnetic north it subtracts the sender's
+  declination, else the one at the known location, else nothing.
+- **Not persisted.** The arrow goes away with the `TargetReadout` button (top-start `CornerInfo`) or when the app is
+  opened from its icon. It survives rotation through the view model.
+- The rose draws it as an arrow that turns with the dial; the strip marks it on the ruler, or shows an arrow at the edge
+  towards the shorter way round while it is out of view.
+
 ## Compass Regimes (rose / sighting / hint)
 
 The compass has three visualizations, chosen purely from **tilt**: the angle of the screen normal away from

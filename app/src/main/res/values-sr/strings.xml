@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Нишански компас</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Држите телефон водоравно</string>
+    <string name="remove_arrow">Уклони стрелицу</string>
     <string name="cardinal_direction_north">Север</string>
     <string name="cardinal_direction_north_northeast">Север-североисток</string>
     <string name="cardinal_direction_northeast">Североисток</string>

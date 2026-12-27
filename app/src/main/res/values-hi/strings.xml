@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">निशाना साधने वाला कम्पास</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">फ़ोन को समतल रखें</string>
+    <string name="remove_arrow">तीर हटाएं</string>
     <string name="cardinal_direction_north">उत्तर</string>
     <string name="cardinal_direction_north_northeast">उत्तर-उत्तर-पूर्व</string>
     <string name="cardinal_direction_northeast">उत्तर-पूर्व</string>

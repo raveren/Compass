@@ -28,6 +28,7 @@
     <string name="compass_strip_image_description">Zaměřovací kompas</string>
     <string name="compass_strip_state_description">%1$s, %2$s</string>
     <string name="compass_hold_level">Držte telefon ve vodorovné poloze</string>
+    <string name="remove_arrow">Odebrat šipku</string>
     <string name="cardinal_direction_north">Sever</string>
     <string name="cardinal_direction_north_northeast">Severoseverovýchod</string>
     <string name="cardinal_direction_northeast">Severovýchod</string>
